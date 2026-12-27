@@ -1,19 +1,19 @@
 #include<iostream>
 using namespace std;
 
-void clearBitOfRange(int num, int i, int j){
-    int bitMask = ~0;
-    for (int k = i; k <= j; k++)
+int singleNum(int arr[], int n){
+    int num = 0;
+    for (int i = 0; i < n; i++)
     {
-        bitMask = bitMask & ~(1 << k);
+        num = num ^ arr[i];
     }
-    num =  num & bitMask;
-    cout << num << endl;
+    return num;
 }
 
 int main(){
-    clearBitOfRange(214, 1, 4);
     int arr[] = {1, 2, 3, 2, 1};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    cout << "Single elem in the array is : " << singleNum(arr, n) << endl;
     
     return 0;
 }
