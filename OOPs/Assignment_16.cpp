@@ -1,34 +1,42 @@
 #include<iostream>
 using namespace std;
 
-class Complex{
-    int real;
-    int img;
-
+class BankAccount{
+private:
+    int accountNumber;
+    double balance;
 public:
-    Complex(int r, int i){  
-        real = r;
-        img = i;
+    BankAccount(int accNum, double bal){
+        accountNumber = accNum;
+        balance = bal;
     }
-    void showNum(){
-        cout << real << " + " << img << "i" << endl;
+
+    void deposit(double amount){
+        balance += amount;
     }
-    //Operator overloading for - operator
-    Complex operator - (Complex &c2){
-        int resReal = this->real - c2.real;
-        int resImg = this->img - c2.img;
-        Complex c3(resReal, resImg);
-        return c3;
+
+    void withdraw(double amount){
+        if (amount <= balance){
+            balance -= amount;
+        } else {
+            cout << "Insufficient funds!" << endl;
+        }
+    }
+
+    void getBalance(){
+        cout << "Account Number: " << accountNumber << ", Balance: $" << balance << endl;
     }
 };
 
 int main(){
-    Complex c1(5, 3);
-    Complex c2(1, 2);
-    c1.showNum();
-    c2.showNum();
+    BankAccount b1(12345, 1000.0);
+    b1.getBalance();
 
-    Complex c3 = c1 - c2;
-    c3.showNum();
+    b1.deposit(500.0);
+    b1.getBalance();
+
+    b1.withdraw(200.0);
+    b1.getBalance();
+
     return 0;
-}
+}   
